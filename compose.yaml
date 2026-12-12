@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    restart: always
+
+    env_file:
+      - .env
+
+    environment:
+      DJANGO_DB_PATH: /data/db.sqlite3
+
+    ports:
+      - "127.0.0.1:8002:8000"
+
+    volumes:
+      - django_data:/data
+      - django_media:/app/mysite/uploads
+
+    command:
+      - sh
+      - -c
+      - python manage.py migrate && exec python manage.py runserver 0.0.0.0:8000
+
+volumes:
+  django_data:
+  django_media:
